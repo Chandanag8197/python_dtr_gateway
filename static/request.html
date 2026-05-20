@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTR Request Builder</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Python DTR Gateway</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/request">Request Builder</a>
+      <a href="/responses">Response Viewer</a>
+    </nav>
+  </header>
+  <main class="page-container">
+    <section class="card">
+      <h1>Build a DTR Request</h1>
+      <p>Choose whether to send a simplified request or a full FHIR Parameters payload.</p>
+      <div class="tab-row">
+        <button class="tab-button active" data-mode="simple">Simplified Request</button>
+        <button class="tab-button" data-mode="fhir">FHIR Parameters Request</button>
+      </div>
+      <div id="simple-mode" class="tab-pane">
+        <label>Bearer token</label>
+        <input id="token" value="test-token" />
+        <label>Correlation ID</label>
+        <input id="correlation_id" value="corr-1" />
+        <label>Procedure Category</label>
+        <select id="procedure_category">
+          <option value="medical">medical</option>
+          <option value="genetic">genetic</option>
+          <option value="imaging">imaging</option>
+        </select>
+        <label>Procedure Code</label>
+        <input id="procedure_code" value="99213" />
+        <label>Member ID</label>
+        <input id="member_id" value="M-1000" />
+        <label>Patient ID</label>
+        <input id="patient_id" value="P-1000" />
+        <label>Requester ID</label>
+        <input id="requester_id" value="R-1000" />
+      </div>
+      <div id="fhir-mode" class="tab-pane hidden">
+        <label>Bearer token</label>
+        <input id="token_fhir" value="test-token" />
+        <label>FHIR Parameters JSON</label>
+        <textarea id="fhir_payload" rows="18">{
+  "resourceType": "Parameters",
+  "id": "request-1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/dtr-qpackage-input-parameters"
+    ]
+  },
+  "parameter": [
+    {
+      "name": "coverage",
+      "resource": {
+        "resourceType": "Coverage",
+        "subscriberId": "12345",
+        "beneficiary": {
+          "reference": "Patient/934685d9-376d-4330-80ae-b5ac03075359"
+        }
+      }
+    },
+    {
+      "name": "procedureCategory",
+      "valueString": "medical"
+    },
+    {
+      "name": "procedureCode",
+      "valueString": "99213"
+    }
+  ]
+}</textarea>
+      </div>
+      <button id="sendBtn" class="button button-primary">Submit Request</button>
+      <h2>Response</h2>
+      <pre id="output">No response yet. Use the form above to send a request.</pre>
+    </section>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

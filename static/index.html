@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTR Gateway Home</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Python DTR Gateway</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/request">Request Builder</a>
+      <a href="/responses">Response Viewer</a>
+    </nav>
+  </header>
+  <main class="page-container">
+    <section class="hero-card">
+      <h1>FHIR DTR Routing Gateway</h1>
+      <p>Use this interface to create DTR requests and inspect the gateway output. The backend now supports FHIR Parameters input and returns DTR PackageBundle output.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/request">Build a Request</a>
+        <a class="button button-secondary" href="/responses">View Responses</a>
+      </div>
+    </section>
+    <section class="feature-grid">
+      <article>
+        <h2>Multiple Pages</h2>
+        <p>Separate pages for request creation, response history, and API details make the UI easier to use.</p>
+      </article>
+      <article>
+        <h2>FHIR-Compatible Input</h2>
+        <p>Send either simplified JSON or a full DTR FHIR Parameters request payload.</p>
+      </article>
+      <article>
+        <h2>Adaptive Response</h2>
+        <p>The backend returns a DTR QPackageBundle response structure compatible with DTR output parameters.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">Python DTR Gateway • Built for DTR adaptive workflow testing</footer>
+</body>
+</html>

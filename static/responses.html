@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTR Response Viewer</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Python DTR Gateway</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/request">Request Builder</a>
+      <a href="/responses">Response Viewer</a>
+    </nav>
+  </header>
+  <main class="page-container">
+    <section class="card">
+      <h1>Saved Responses</h1>
+      <p>This page stores the last 5 responses in your browser. You can review previous responses and replay them if needed.</p>
+      <div id="history"></div>
+      <button id="clearBtn" class="button button-secondary">Clear History</button>
+    </section>
+  </main>
+  <script>
+    const historyEl = document.getElementById('history');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function renderHistory() {
+      const data = JSON.parse(localStorage.getItem('dtrResponseHistory') || '[]');
+      if (!data.length) {
+        historyEl.innerHTML = '<p class="empty-state">No saved responses yet. Send a request first.</p>';
+        return;
+      }
+      historyEl.innerHTML = data.map((entry, index) => `
+        <article class="result-card">
+          <div class="result-header">
+            <strong>${entry.timestamp}</strong>
+            <span>${entry.status}</span>
+          </div>
+          <pre>${JSON.stringify(entry.response, null, 2)}</pre>
+        </article>
+      `).join('');
+    }
+
+    clearBtn.addEventListener('click', () => {
+      localStorage.removeItem('dtrResponseHistory');
+      renderHistory();
+    });
+
+    renderHistory();
+  </script>
+</body>
+</html>
